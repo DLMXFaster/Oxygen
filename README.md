@@ -2,7 +2,7 @@
 
 Performance optimization mod for **Casualties: Unknown** (BepInEx 5, .NET Framework 4.8).
 
-Built DLL: `bin\Release\Oxygen.dll` — **v1.0.0**
+<img width="1920" height="704" alt="image" src="https://github.com/user-attachments/assets/d2ba1466-faf5-4a33-98f8-f01d59ea3569" />
 
 Focus areas: FPS overlay, frame pacing and physics tuning, visibility/vision CPU work, UI allocation reduction, audio pooling, resource caching, and rendering quality options.
 
