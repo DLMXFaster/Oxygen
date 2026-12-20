@@ -10,11 +10,6 @@ using Object = UnityEngine.Object;
 
 namespace Oxygen
 {
-    /// <summary>
-    /// Oxygen's own settings page. It is intentionally self-contained and is not the CPUOpti tab:
-    /// it only exposes Oxygen's FPS/frame-pacing/physics/render/optimization options. CPUOpti's
-    /// tab uses category 40; Oxygen uses 41 so both mods can be installed side by side.
-    /// </summary>
     internal static class OxygenSettingsTab
     {
         private const int TabCategory = 41;
