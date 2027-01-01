@@ -6,11 +6,6 @@ using UnityEngine.UI;
 
 namespace Oxygen
 {
-    /// <summary>
-    /// FPS overlay. Primary path is a dedicated ScreenSpaceOverlay Canvas with a very high sorting
-    /// order (works regardless of IMGUI/Input System quirks and stays above the game's own UI).
-    /// An IMGUI implementation is kept as a fallback if a TMP font cannot be resolved.
-    /// </summary>
     public sealed class OxygenHud : MonoBehaviour
     {
         private const int RingSize = 600;

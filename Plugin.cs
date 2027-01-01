@@ -7,16 +7,11 @@ using UnityEngine;
 
 namespace Oxygen
 {
-    /// <summary>
-    /// Oxygen — performance/optimization mod for Casualties: Unknown.
-    /// Most optimization patches are selected at startup from the config file; the FPS overlay and
-    /// frame-rate/physics tuning stay active for the whole session.
-    /// </summary>
     [BepInPlugin(Guid, "Oxygen", Version)]
     public class Plugin : BaseUnityPlugin
     {
         public const string Guid = "oxygen.performance";
-        public const string Version = "1.0.0";
+        public const string Version = "1.0.1";
 
         internal static Plugin Instance;
         internal static ManualLogSource Log;

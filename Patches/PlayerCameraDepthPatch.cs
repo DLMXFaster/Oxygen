@@ -6,11 +6,6 @@ using UnityEngine.UI;
 
 namespace Oxygen
 {
-    /// <summary>
-    /// Same depth HUD as vanilla, but the TMP references and the parent rect are cached, and the
-    /// formatted depth strings are only rebuilt at 10Hz. The depth marker / chip positions and the
-    /// chip blink still update every frame.
-    /// </summary>
     [HarmonyPatch(typeof(PlayerCamera), "HandleDepthLine")]
     internal static class PlayerCameraDepthHudPatch
     {

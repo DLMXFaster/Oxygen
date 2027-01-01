@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using BepInEx.Configuration;
@@ -13,6 +13,13 @@ namespace Oxygen
     internal static class OxygenSettingsTab
     {
         private const int TabCategory = 41;
+
+        private enum Impact
+        {
+            Low,
+            Mid,
+            High
+        }
 
         private static Button _tab;
 
@@ -224,60 +231,60 @@ namespace Oxygen
 
             // HUD (live).
             AddBoolRow(menu, list, ref y, "FPS HUD", OxygenConfig.ShowFps,
-                "Show the FPS/frame-time overlay. F8 still toggles it temporarily.");
+                "Show the FPS/frame-time overlay. F8 still toggles it temporarily.", Impact.Low);
             AddBoolRow(menu, list, ref y, "Show Frame Time", OxygenConfig.ShowFrameTime,
-                "Show the average frame time in milliseconds.");
+                "Show the average frame time in milliseconds.", Impact.Low);
             AddBoolRow(menu, list, ref y, "Show 1% Low", OxygenConfig.ShowOnePercentLow,
-                "Show 1% low FPS over the recent sample window.");
+                "Show 1% low FPS over the recent sample window.", Impact.Low);
             AddBoolRow(menu, list, ref y, "Show HUD Details", OxygenConfig.ShowDetails,
-                "Show GC collections, managed memory and item count.");
+                "Show GC collections, managed memory and item count.", Impact.Low);
 
             // Frame pacing (live).
             AddIntDropdownRow(menu, list, ref y, "VSync", VsyncLabels, VsyncValues, OxygenConfig.VSyncOverride,
-                "VSync override. Game Setting stops Oxygen overriding; if you had set Off/On, restart to fully restore the game's value.");
+                "VSync override. Game Setting stops Oxygen overriding; if you had set Off/On, restart to fully restore the game's value.", Impact.Mid);
             AddIntDropdownRow(menu, list, ref y, "Frame Limit", FrameLimitLabels, FrameLimitValues, OxygenConfig.TargetFrameRate,
-                "Frame-rate cap override. Game Setting stops Oxygen overriding; restart to fully restore the game's value if you changed it. Unlimited removes the cap when VSync allows it.");
+                "Frame-rate cap override. Game Setting stops Oxygen overriding; restart to fully restore the game's value if you changed it. Unlimited removes the cap when VSync allows it.", Impact.Mid);
             AddFloatDropdownRow(menu, list, ref y, "Max Frame Delta", MaxDeltaLabels, MaxDeltaValues, OxygenConfig.MaxDeltaTime,
-                "Clamp maximumDeltaTime to avoid post-hitch catch-up. Game Default stops Oxygen overriding; restart to fully restore the game value if you changed it.");
+                "Clamp maximumDeltaTime to avoid post-hitch catch-up. Game Default stops Oxygen overriding; restart to fully restore the game value if you changed it.", Impact.Mid);
 
             // Physics (live).
             AddFloatDropdownRow(menu, list, ref y, "Physics Timestep", PhysicsStepLabels, PhysicsStepValues, OxygenConfig.PhysicsFixedTimestep,
-                "FixedUpdate timestep. Game Default stops Oxygen overriding; restart to fully restore the game value if you changed it. The game's extreme slow-motion 0.05 is preserved.");
+                "FixedUpdate timestep. Game Default stops Oxygen overriding; restart to fully restore the game value if you changed it. The game's extreme slow-motion 0.05 is preserved.", Impact.High);
             AddIntDropdownRow(menu, list, ref y, "Physics Velocity Iterations", VelocityIterationLabels, VelocityIterationValues, OxygenConfig.PhysicsVelocityIterations,
-                "Physics2D velocity solver iterations. Lower is cheaper but less stable for ragdolls. Game Default stops Oxygen overriding; restart to restore the game value if you changed it.");
+                "Physics2D velocity solver iterations. Lower is cheaper but less stable for ragdolls. Game Default stops Oxygen overriding; restart to restore the game value if you changed it.", Impact.Mid);
             AddIntDropdownRow(menu, list, ref y, "Physics Position Iterations", PositionIterationLabels, PositionIterationValues, OxygenConfig.PhysicsPositionIterations,
-                "Physics2D position solver iterations. Game Default stops Oxygen overriding; restart to restore the game value if you changed it.");
+                "Physics2D position solver iterations. Game Default stops Oxygen overriding; restart to restore the game value if you changed it.", Impact.Low);
 
             // Rendering (restart).
             AddFloatDropdownRow(menu, list, ref y, "Render Scale (Restart)", RenderScaleLabels, RenderScaleValues, OxygenConfig.UrpRenderScale,
-                "URP render resolution scale. Game Setting keeps the game value. Requires a restart.");
+                "URP render resolution scale. The config default is 50% (0.5); Game Setting keeps the game value. Requires a restart.", Impact.High);
             AddBoolRow(menu, list, ref y, "Safe Quality Tweaks (Restart)", OxygenConfig.ApplySafeQualityTweaks,
-                "Disable high-cost rendering features that a 2D game does not need. Requires a restart.");
+                "Disable high-cost rendering features that a 2D game does not need. Requires a restart.", Impact.Mid);
             AddBoolRow(menu, list, ref y, "Disable MSAA (Restart)", OxygenConfig.DisableMsaa,
-                "Disable MSAA/anti-aliasing. Requires a restart.");
+                "Disable MSAA/anti-aliasing. Requires a restart.", Impact.Mid);
             AddBoolRow(menu, list, ref y, "Disable Shadows (Restart)", OxygenConfig.DisableShadows,
-                "Disable 3D shadow rendering. Requires a restart.");
+                "Disable 3D shadow rendering. Requires a restart.", Impact.Mid);
 
             // Optimization modules (restart: patches are applied at startup).
             AddBoolRow(menu, list, ref y, "Resource Cache (Restart)", OxygenConfig.CacheResources,
-                "Cache Resources.Load results. Requires a restart.");
+                "Cache Resources.Load results. Requires a restart.", Impact.Mid);
             AddBoolRow(menu, list, ref y, "UI Raycast Cache (Restart)", OxygenConfig.CacheUiRaycasts,
-                "Raycast the UI once per frame and reuse PointerEventData/List objects. Requires a restart.");
+                "Raycast the UI once per frame and reuse PointerEventData/List objects. Requires a restart.", Impact.Mid);
             AddBoolRow(menu, list, ref y, "Optimize Linecast (Restart)", OxygenConfig.OptimizeLinecast,
-                "Rewrite WorldGeneration.Linecast to remove per-step sqrt and allocations. Requires a restart.");
+                "Rewrite WorldGeneration.Linecast to remove per-step sqrt and allocations. Requires a restart.", Impact.High);
             AddBoolRow(menu, list, ref y, "Optimize Vision Mask (Restart)", OxygenConfig.OptimizeVisionMask,
-                "Reuse VisionMask mesh buffers. Requires a restart.");
+                "Reuse VisionMask mesh buffers. Requires a restart.", Impact.Mid);
             AddBoolRow(menu, list, ref y, "Optimize Line of Sight (Restart)", OxygenConfig.OptimizeLineOfSight,
-                "Reuse the player visibility point list and cap visibility rays. Requires a restart.");
+                "Reuse the player visibility point list and cap visibility rays. Requires a restart.", Impact.High);
             AddBoolRow(menu, list, ref y, "Audio Pool (Restart)", OxygenConfig.PoolAudio,
-                "Reuse AudioSource objects for sound effects. Requires a restart.");
+                "Reuse AudioSource objects for sound effects. Requires a restart.", Impact.Mid);
             AddBoolRow(menu, list, ref y, "Material Dedupe (Restart)", OxygenConfig.DeduplicateMaterialFloats,
-                "Skip Material.SetFloat calls that write unchanged values. Requires a restart.");
+                "Skip Material.SetFloat calls that write unchanged values. Requires a restart.", Impact.Mid);
 
             menu.content.sizeDelta = new Vector2(menu.content.sizeDelta.x, y);
         }
 
-        private static void AddBoolRow(SettingsMenu menu, IList list, ref float y, string label, ConfigEntry<bool> entry, string tip)
+        private static void AddBoolRow(SettingsMenu menu, IList list, ref float y, string label, ConfigEntry<bool> entry, string tip, Impact impact)
         {
             if (entry == null)
                 return;
@@ -298,17 +305,17 @@ namespace Oxygen
 
             TextMeshProUGUI labelText = row.transform.GetChild(0).GetComponent<TextMeshProUGUI>();
             labelText.text = label;
-            AddTooltip(labelText.gameObject, label, tip);
+            AddTooltips(row, label, tip, impact);
             PlaceRow(row, ref y);
             list?.Add(row);
         }
 
-        private static void AddIntDropdownRow(SettingsMenu menu, IList list, ref float y, string label, string[] optionLabels, int[] optionValues, ConfigEntry<int> entry, string tip)
+        private static void AddIntDropdownRow(SettingsMenu menu, IList list, ref float y, string label, string[] optionLabels, int[] optionValues, ConfigEntry<int> entry, string tip, Impact impact)
         {
             if (entry == null || optionLabels == null || optionValues == null || optionLabels.Length != optionValues.Length)
                 return;
 
-            TMP_Dropdown dropdown = CreateDropdownRow(menu, list, ref y, label, tip, optionLabels);
+            TMP_Dropdown dropdown = CreateDropdownRow(menu, list, ref y, label, tip, optionLabels, impact);
             if (dropdown == null)
                 return;
 
@@ -330,12 +337,12 @@ namespace Oxygen
             });
         }
 
-        private static void AddFloatDropdownRow(SettingsMenu menu, IList list, ref float y, string label, string[] optionLabels, float[] optionValues, ConfigEntry<float> entry, string tip)
+        private static void AddFloatDropdownRow(SettingsMenu menu, IList list, ref float y, string label, string[] optionLabels, float[] optionValues, ConfigEntry<float> entry, string tip, Impact impact)
         {
             if (entry == null || optionLabels == null || optionValues == null || optionLabels.Length != optionValues.Length)
                 return;
 
-            TMP_Dropdown dropdown = CreateDropdownRow(menu, list, ref y, label, tip, optionLabels);
+            TMP_Dropdown dropdown = CreateDropdownRow(menu, list, ref y, label, tip, optionLabels, impact);
             if (dropdown == null)
                 return;
 
@@ -357,7 +364,7 @@ namespace Oxygen
             });
         }
 
-        private static TMP_Dropdown CreateDropdownRow(SettingsMenu menu, IList list, ref float y, string label, string tip, string[] optionLabels)
+        private static TMP_Dropdown CreateDropdownRow(SettingsMenu menu, IList list, ref float y, string label, string tip, string[] optionLabels, Impact impact)
         {
             GameObject row = Utils.Create("Special/GameSettingDropdown", menu.content);
             if (row == null)
@@ -378,21 +385,32 @@ namespace Oxygen
 
             TextMeshProUGUI labelText = row.transform.GetChild(0).GetComponent<TextMeshProUGUI>();
             labelText.text = label;
-            AddTooltip(labelText.gameObject, label, tip);
+            AddTooltips(row, label, tip, impact);
             PlaceRow(row, ref y);
             list?.Add(row);
             return dropdown;
         }
 
-        private static void AddTooltip(GameObject target, string title, string tip)
+        private static void AddTooltips(GameObject root, string title, string tip, Impact impact)
         {
-            if (target == null || string.IsNullOrEmpty(tip))
+            if (root == null || string.IsNullOrEmpty(tip))
                 return;
 
-            UITooltip tooltip = target.AddComponent<UITooltip>();
-            tooltip.skipLocale = true;
-            tooltip.tipName = title;
-            tooltip.tipDesc = tip;
+            string description = "Impact: " + impact + "\n" + tip;
+            Graphic[] graphics = root.GetComponentsInChildren<Graphic>(true);
+            for (int i = 0; i < graphics.Length; i++)
+            {
+                Graphic graphic = graphics[i];
+                if (graphic == null)
+                    continue;
+
+                UITooltip tooltip = graphic.GetComponent<UITooltip>();
+                if (tooltip == null)
+                    tooltip = graphic.gameObject.AddComponent<UITooltip>();
+                tooltip.skipLocale = true;
+                tooltip.tipName = title;
+                tooltip.tipDesc = description;
+            }
         }
 
         private static void PlaceRow(GameObject row, ref float y)

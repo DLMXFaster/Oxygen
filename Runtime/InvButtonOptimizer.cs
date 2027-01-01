@@ -2,11 +2,6 @@
 
 namespace Oxygen
 {
-    /// <summary>
-    /// Replacement update loop for InvButton. The vanilla Update rebuilt the full tooltip text and
-    /// sprites every frame for every inventory slot; this keeps the hover animation per-frame but
-    /// only calls UpdateGraphic when something visible changed or the throttle interval elapsed.
-    /// </summary>
     public sealed class InvButtonOptimizer : MonoBehaviour
     {
         internal InvButton button;

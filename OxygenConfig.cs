@@ -1,4 +1,4 @@
-﻿using BepInEx.Configuration;
+using BepInEx.Configuration;
 using UnityEngine;
 
 namespace Oxygen
@@ -140,8 +140,8 @@ namespace Oxygen
                 "Physics2D 速度迭代次数。0 = 保持游戏设置（默认 8）。适当降低可节省物理 CPU，过高会降低布娃娃稳定性。 / Physics2D velocity iterations. 0 = keep game value (8).");
             PhysicsPositionIterations = config.Bind("3.Performance", "PhysicsPositionIterations", 2,
                 "Physics2D 位置迭代次数。0 = 保持游戏设置（默认 3）。 / Physics2D position iterations. 0 = keep game value (3).");
-            UrpRenderScale = config.Bind("3.Performance", "UrpRenderScale", 0f,
-                "URP 渲染分辨率倍率（0.5 - 1.0）。0 = 保持游戏设置（默认）。降低它会明显提升 GPU 瓶颈下的帧率，但像素画面会变软。 / URP render scale (0.5 - 1.0). 0 = keep game value. Lowering it can help GPU-bound systems but softens pixel art.");
+            UrpRenderScale = config.Bind("3.Performance", "UrpRenderScale", 0.5f,
+                "URP 渲染分辨率倍率（0.5 - 1.0）。默认 0.5（50%）；0 = 保持游戏设置。降低它会明显提升 GPU 瓶颈下的帧率，但像素画面会变软。 / URP render scale (0.5 - 1.0). Default is 0.5 (50%); 0 = keep game value. Lowering it can help GPU-bound systems but softens pixel art.");
             ApplySafeQualityTweaks = config.Bind("3.Performance", "SafeQualityTweaks", true,
                 "关闭 2D 游戏无用的高开销渲染特性（各向异性过滤、实时反射探针、软粒子等）。 / Disable mostly-useless expensive rendering features for a 2D game.");
             DisableMsaa = config.Bind("3.Performance", "DisableMsaa", true,
