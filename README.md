@@ -2,7 +2,7 @@
 
 Performance optimization mod for **Casualties: Unknown** (BepInEx 5, .NET Framework 4.8).
 
-<img width="1920" height="704" alt="image" src="https://github.com/user-attachments/assets/d2ba1466-faf5-4a33-98f8-f01d59ea3569" />
+Built DLL: `bin\Release\Oxygen.dll` — **v1.0.1**
 
 Focus areas: FPS overlay, frame pacing and physics tuning, visibility/vision CPU work, UI allocation reduction, audio pooling, resource caching, and rendering quality options.
 
@@ -39,7 +39,7 @@ Focus areas: FPS overlay, frame pacing and physics tuning, visibility/vision CPU
 
 - VSync and frame-rate cap overrides, plus a `maximumDeltaTime` clamp.
 - Physics fixed timestep and Physics2D solver iteration settings.
-- URP render scale, MSAA off, 3D shadows off, anisotropic filtering/soft particles/realtime probes off.
+- URP render scale (config default **50% / 0.5**; `0` keeps the game's value), MSAA off, 3D shadows off, anisotropic filtering/soft particles/realtime probes off.
 - Frame pacing and physics settings are read live. Rendering-quality switches are read at startup and marked **(Restart)** in the UI.
 
 ## Settings tab
@@ -53,6 +53,8 @@ The tab contains:
 - Physics Timestep, Physics Velocity Iterations, Physics Position Iterations (live)
 - Render Scale (Restart), Safe Quality Tweaks (Restart), Disable MSAA (Restart), Disable Shadows (Restart)
 - Resource Cache (Restart), UI Raycast Cache (Restart), Optimize Linecast (Restart), Optimize Vision Mask (Restart), Optimize Line of Sight (Restart), Audio Pool (Restart), Material Dedupe (Restart)
+
+Hovering a setting row, its toggle, or its dropdown shows a tooltip containing a **Low / Mid / High** performance-impact tier and a description of what the setting changes. The rating is a rough guide to how much the setting can affect frame rate, frame stability, or visual/physics behavior.
 
 `(Restart)` options write the config entry, but their Harmony patches/rendering values are initialized at startup. Restart the game to apply them.
 
@@ -68,7 +70,7 @@ Generated at `BepInEx/config/oxygen.performance.cfg`.
 
 - HUD: `1.HUD`
 - Optimization modules: `2.Optimization`
-- Performance/physics: `3.Performance`
+- Performance/physics: `3.Performance` (`UrpRenderScale` defaults to `0.5`)
 
 ## Notes
 
