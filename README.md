@@ -1,6 +1,6 @@
 # Oxygen
 
-Render Performance optimization mod for **Casualties: Unknown** (BepInEx 5, .NET Framework 4.8).
+Render optimization mod for **Casualties: Unknown** (BepInEx 5, .NET Framework 4.8).
 <img width="1920" height="704" alt="24e6ff5a-a628-49a1-ae2f-22638695b283" src="https://github.com/user-attachments/assets/8a339b13-e550-409d-bc65-b7e95a9696a0" />
 
 Built DLL: `bin\Release\Oxygen.dll` — **v1.0.1**
