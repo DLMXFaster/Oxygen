@@ -6,11 +6,6 @@ Render optimization mod for **Casualties: Unknown** (BepInEx 5, .NET Framework 4
 Built DLL: `bin\Release\Oxygen.dll` — **v1.0.1**
 
 Focus areas: FPS overlay, frame pacing and physics tuning, visibility/vision CPU work, UI allocation reduction, audio pooling, resource caching, and rendering quality options.
-
-> zh-CN : 我的Nexus Mod账号不知道为什么突然被Banned了，我觉得可能是我在AboutMe填写了我的邮箱账号导致的，目前正在申诉 
-
-> EN : My Nexus Mod account was suddenly banned for some reason. I think it might be because I filled in my email address in the About Me section. I am currently appealing.
-
 ## Features
 
 ### FPS overlay
